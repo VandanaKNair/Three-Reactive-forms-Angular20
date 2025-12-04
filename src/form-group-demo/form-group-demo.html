@@ -1,0 +1,42 @@
+<p>form-group-demo works!</p>
+
+<h3>FormGroup Demo (Nested)</h3>
+
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="form">
+  <div class="row">
+    <label>Name</label>
+    <input type="text" formControlName="name" />
+    <div class="error" *ngIf="hasError('name', 'required')">Name is required.</div>
+    <div class="error" *ngIf="hasError('name', 'minlength')">Min 2 characters.</div>
+  </div>
+
+  <div class="row">
+    <label>Email</label>
+    <input type="email" formControlName="email" />
+    <div class="error" *ngIf="hasError('email', 'required')">Email is required.</div>
+    <div class="error" *ngIf="hasError('email', 'email')">Invalid email format.</div>
+  </div>
+
+  <div formGroupName="address" class="group">
+    <h4>Address</h4>
+    <div class="row">
+      <label>City</label>
+      <input type="text" formControlName="city" />
+      <div class="error" *ngIf="hasError('address.city', 'required')">City is required.</div>
+    </div>
+    <div class="row">
+      <label>ZIP</label>
+      <input type="text" formControlName="zip" />
+      <div class="error" *ngIf="hasError('address.zip', 'required')">ZIP is required.</div>
+      <div class="error" *ngIf="hasError('address.zip', 'pattern')">5–6 digits only.</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit">Submit</button>
+    <button type="button" class="secondary" (click)="patchDemo()">Patch Demo</button>
+    <button type="button" class="secondary" (click)="reset()">Reset</button>
+  </div>
+
+  <pre *ngIf="submitted" class="preview">{{ submittedValue | json }}</pre>
+</form>

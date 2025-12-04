@@ -1,0 +1,26 @@
+
+<h3>FormControl Demo</h3>
+
+<div class="row">
+  <label for="username">Username</label>
+  <input id="username" type="text" [formControl]="username" placeholder="Min length 3" />
+  <div class="error" *ngIf="username.touched && username.hasError('required')">
+    Username is required.
+  </div>
+  <div class="error" *ngIf="username.touched && username.hasError('minlength')">
+    Minimum 3 characters.
+  </div>
+</div>
+
+<div class="actions">
+  <button (click)="setAdmin()">Set Admin</button>
+  <button class="secondary" (click)="reset()">Reset</button>
+</div>
+
+<div class="logs">
+  <h4>Value Changes</h4>
+  <pre>{{ valueLog.join('\n') }}</pre>
+
+  <h4>Status Changes</h4>
+  <pre>{{ statusLog.join('\n') }}</pre>
+</div>

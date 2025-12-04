@@ -1,0 +1,19 @@
+
+<h3>FormArray Demo (Dynamic Skills)</h3>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+  <div formArrayName="skills">
+    <div *ngFor="let ctrl of skills.controls; index as i" class="row">
+      <label>Skill {{ i + 1 }}</label>
+      <input type="text" [formControlName]="i" placeholder="e.g., TypeScript" />
+      <div class="error" *ngIf="hasErrorAt(i, 'required')">Skill is required.</div>
+      <div class="error" *ngIf="hasErrorAt(i, 'minlength')">Min 2 characters.</div>
+      <button type="button" class="danger" (click)="removeSkill(i)">Remove</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" (click)="addSkill()">Add Skill</button>
+    <button type="submit" class="primary">Submit</button>
+  </div>
+</form>

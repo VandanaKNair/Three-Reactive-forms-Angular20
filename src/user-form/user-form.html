@@ -1,0 +1,53 @@
+<p>user-form works!</p>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="user-form">
+<h2>User Form (Reactive)</h2>
+
+<!-- Name -->
+<div class="form-row">
+  <label for="name">Name</label>
+  <input id="name" type="text" formControlName="name" placeholder="Enter your name" />
+  <div class="error" *ngIf="hasError('name', 'required')">Name is required.</div>
+  <div class="error" *ngIf="hasError('name', 'minlength')">Name must be at least 2 characters.</div>
+</div>
+
+<!-- Email -->
+<div class="form-row">
+  <label for="email">Email</label>
+  <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+  <div class="error" *ngIf="hasError('email', 'required')">Email is required.</div>
+  <div class="error" *ngIf="hasError('email', 'email')">Invalid email format.</div>
+</div>
+
+<!-- Age -->
+<div class="form-row">
+  <label for="age">Age</label>
+  <input id="age" type="number" formControlName="age" placeholder="18" />
+  <div class="error" *ngIf="hasError('age', 'required')">Age is required.</div>
+  <div class="error" *ngIf="hasError('age', 'min')">Minimum age is 18.</div>
+  <div class="error" *ngIf="hasError('age', 'max')">Maximum age is 120.</div>
+</div>
+
+<!-- Role -->
+<div class="form-row">
+  <label for="role">Role</label>
+  <select id="role" formControlName="role">
+    <option value="developer">Developer</option>
+    <option value="tester">Tester</option>
+    <option value="manager">Manager</option>
+    <option value="architect">Architect</option>
+  </select>
+  <div class="error" *ngIf="hasError('role', 'required')">Role is required.</div>
+</div>
+
+<!-- Actions -->
+<div class="actions">
+  <button type="submit">Submit</button>
+  <button type="button" class="secondary" (click)="onReset()">Reset</button>
+</div>
+
+<!-- Submitted preview -->
+<pre *ngIf="submitted" class="preview">
+{{ submittedValue | json }}
+</pre>
+</form>
